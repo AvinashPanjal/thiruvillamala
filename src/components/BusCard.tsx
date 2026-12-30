@@ -19,15 +19,15 @@ export const BusCard: React.FC<BusCardProps> = ({ bus }) => {
     if (op.toLowerCase().includes('ksrtc')) {
       return 'bg-rose-50 text-rose-800 border-rose-300';
     }
-    return 'bg-blue-50 text-blue-800 border-blue-300';
+    return 'bg-emerald-50 text-emerald-800 border-emerald-300';
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 transition-all duration-300 shadow-sm hover:shadow-md overflow-hidden group">
+    <div className="bg-white rounded-2xl border border-slate-200 hover:border-emerald-300 transition-all duration-300 shadow-sm hover:shadow-md overflow-hidden group">
       {/* Top Ticket Header */}
       <div className="bg-slate-50/90 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0 text-blue-600">
+          <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 text-emerald-600">
             <BusIcon className="w-4 h-4" />
           </div>
           <div>
@@ -64,11 +64,11 @@ export const BusCard: React.FC<BusCardProps> = ({ bus }) => {
           <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block">
             DEPARTURE TIME
           </span>
-          <div className="text-2xl md:text-3xl font-black font-mono text-blue-700 tracking-tight">
+          <div className="text-2xl md:text-3xl font-black font-mono text-emerald-700 tracking-tight">
             {bus.departureTime}
           </div>
           <div className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
-            <MapPin className="w-4 h-4 text-blue-600 shrink-0" />
+            <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{bus.originName}</span>
           </div>
         </div>
@@ -81,10 +81,10 @@ export const BusCard: React.FC<BusCardProps> = ({ bus }) => {
           </span>
 
           <div className="w-full flex items-center gap-2 my-1">
-            <div className="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0" />
+            <div className="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0" />
             <div className="h-[2px] flex-1 border-t-2 border-dashed border-slate-300 relative">
               {bus.isDirect && (
-                <span className="absolute left-1/2 -top-2.5 -translate-x-1/2 px-2 py-0.5 rounded bg-blue-100 border border-blue-300 text-[9px] font-extrabold text-blue-800 uppercase tracking-wider">
+                <span className="absolute left-1/2 -top-2.5 -translate-x-1/2 px-2 py-0.5 rounded bg-emerald-100 border border-emerald-300 text-[9px] font-extrabold text-emerald-800 uppercase tracking-wider">
                   Express Direct
                 </span>
               )}
@@ -118,9 +118,9 @@ export const BusCard: React.FC<BusCardProps> = ({ bus }) => {
         {bus.phone ? (
           <a
             href={`tel:${bus.phone}`}
-            className="text-slate-700 hover:text-blue-700 font-bold flex items-center gap-1.5 transition-colors"
+            className="text-slate-700 hover:text-emerald-700 font-bold flex items-center gap-1.5 transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-blue-600" />
+            <Phone className="w-3.5 h-3.5 text-emerald-600" />
             <span>Operator Contact: <strong className="font-mono text-slate-900">{bus.phone}</strong></span>
           </a>
         ) : (
@@ -130,7 +130,7 @@ export const BusCard: React.FC<BusCardProps> = ({ bus }) => {
         <button
           type="button"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-xs font-bold text-blue-700 border border-slate-300 flex items-center gap-2 transition-all cursor-pointer shadow-xs"
+          className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-xs font-bold text-emerald-700 border border-slate-300 flex items-center gap-2 transition-all cursor-pointer shadow-xs"
         >
           <span>{isExpanded ? 'Hide Stop Schedule' : 'View Stop Timings'}</span>
           <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />

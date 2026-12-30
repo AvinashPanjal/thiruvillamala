@@ -1,20 +1,19 @@
 import React from 'react';
-import Metadata from 'next';
 import { getStops, getAds } from '@/lib/data-store';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { TimeBasedHero } from '@/components/TimeBasedHero';
 import { PopularRoutesSection } from '@/components/PopularRoutesSection';
 import { AdvertisementCard } from '@/components/AdvertisementCard';
-import { FeatureCard, LocalFeatureItem } from '@/components/FeatureCard';
+import { type LocalFeatureItem } from '@/components/FeatureCard';
 import { LocalInfoSection } from '@/components/LocalInfoSection';
-import { Sparkles, Shield, Clock, Compass } from 'lucide-react';
+import { Plus } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export const metadata = {
   title: 'Thiruvilwamala.Live | Local Info & Bus Timetable Platform',
-  description: 'Everything you need to know around Thiruvilwamala, Kerala. Real-time bus timetables to Thrissur, Shoranur, Ottapalam, Chelakkara, Wadakkanchery & local information.',
+  description: 'Everything you need to know around Thiruvilwamala, Kerala. Sample bus timetables to Thrissur, Shoranur, Ottapalam, Chelakkara, Wadakkanchery & local information.',
   keywords: ['Thiruvilwamala', 'Thiruvilwamala bus timing', 'Thiruvilwamala to Thrissur bus', 'Sree Vilwadrinath Temple', 'Ivarmadhom', 'Kuthampully handloom', 'Chelakkara bus timetable'],
   openGraph: {
     title: 'Thiruvilwamala.Live | Local Info & Bus Timetables',
@@ -164,7 +163,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="town-home">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -175,37 +174,24 @@ export default async function HomePage() {
       <main className="flex-1">
         <TimeBasedHero stops={stops} interstitialAd={interstitialAd} />
 
-        {primaryAd && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <AdvertisementCard ad={primaryAd} />
-          </section>
-        )}
-
         <PopularRoutesSection />
-
-        <section id="features" className="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-amber-400 flex items-center gap-1.5 mb-1">
-                <Sparkles className="w-4 h-4" /> Expandable Architecture
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Digital Information Hub for Thiruvilwamala
-              </h2>
-              <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-                The platform is architected to house all community services. Explore live features or click any &quot;Coming Soon&quot; card to view upcoming roadmap details.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {localFeatures.map((feat) => (
-              <FeatureCard key={feat.id} feature={feat} />
+        {primaryAd && <aside className="town-width sponsor"><AdvertisementCard ad={primaryAd} /></aside>}
+        <LocalInfoSection />
+        <section id="features" className="town-width services">
+          <h2>Local services</h2>
+          <p>Explore the directory preview and see what’s planned for the town.</p>
+          <div>
+            {localFeatures.map(item => (
+              <details key={item.id}>
+                <summary><span>{item.category}<small lang="ml">{item.malayalamTitle}</small></span>
+                  <small>{item.status==='available'?'Preview':'Planned'}</small><Plus size={18}/>
+                </summary>
+                <h3>{item.title}</h3><p>{item.description}</p>
+                <ul>{item.previewDetails.map(detail=><li key={detail}>{detail}</li>)}</ul>
+              </details>
             ))}
           </div>
         </section>
-
-        <LocalInfoSection />
       </main>
 
       <Footer />

@@ -54,7 +54,7 @@ export const StickyAnchorAd: React.FC<StickyAnchorAdProps> = ({ ad, ads = [] }) 
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-blue-200 shadow-2xl px-4 py-2.5 animate-slide-up transition-all duration-300">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-emerald-200 shadow-2xl px-4 py-2.5 animate-slide-up transition-all duration-300">
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
         {/* AdSense Info Label */}
         <div className="hidden sm:flex items-center gap-1.5 text-[10px] text-slate-500 font-mono uppercase shrink-0">
@@ -63,7 +63,7 @@ export const StickyAnchorAd: React.FC<StickyAnchorAdProps> = ({ ad, ads = [] }) 
           </span>
           <span>Google AdSense Unit</span>
           {activeAdsList.length > 1 && (
-            <span className="text-[9px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200 flex items-center gap-1">
+            <span className="text-[9px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
               <RefreshCw className="w-2.5 h-2.5 animate-spin" />
               <span>{currentIndex + 1}/{activeAdsList.length}</span>
             </span>
@@ -97,7 +97,7 @@ export const StickyAnchorAd: React.FC<StickyAnchorAdProps> = ({ ad, ads = [] }) 
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wide truncate">
+              <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wide truncate">
                 {currentAd.advertiserName}
               </span>
             </div>
@@ -117,7 +117,7 @@ export const StickyAnchorAd: React.FC<StickyAnchorAdProps> = ({ ad, ads = [] }) 
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleClick}
-            className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition-all"
+            className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition-all"
           >
             <span>{currentAd.ctaText || 'Visit'}</span>
             <ExternalLink className="w-3.5 h-3.5" />

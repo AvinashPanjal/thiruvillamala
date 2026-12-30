@@ -187,7 +187,7 @@ export const SearchLoadingModal: React.FC<SearchLoadingModalProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleAdClick}
-            className="w-full sm:max-w-md h-12 sm:h-13 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-extrabold text-sm border border-blue-500 shadow-xl flex items-center justify-center gap-2 transition-transform active:scale-98 cursor-pointer uppercase tracking-wider"
+            className="w-full sm:max-w-md h-12 sm:h-13 rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-extrabold text-sm border border-emerald-500 shadow-xl flex items-center justify-center gap-2 transition-transform active:scale-98 cursor-pointer uppercase tracking-wider"
           >
             <ExternalLink className="w-4 h-4 text-white" />
             <span>{ad?.ctaText || 'VISIT & EXPLORE STORE'}</span>
@@ -205,7 +205,7 @@ export const SearchLoadingModal: React.FC<SearchLoadingModalProps> = ({
 
         {/* GOOGLE ADCHOICES ICON */}
         <div className="absolute bottom-2 left-3 flex items-center gap-1 text-[9px] text-slate-500 font-mono">
-          <div className="w-3.5 h-3.5 rounded bg-blue-600 text-white flex items-center justify-center font-bold text-[8px]">
+          <div className="w-3.5 h-3.5 rounded bg-emerald-600 text-white flex items-center justify-center font-bold text-[8px]">
             i
           </div>
           <span>AdChoices</span>

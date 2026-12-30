@@ -61,15 +61,15 @@ export const AdvertisementCard: React.FC<AdvertisementCardProps> = ({ ad, compac
         return {
           cardBg: 'bg-slate-900 border-slate-800 text-white',
           badgeBg: 'bg-slate-800 text-amber-300 border-slate-700',
-          buttonBg: 'bg-blue-600 hover:bg-blue-500 text-white',
-          titleColor: 'text-white hover:text-blue-300'
+          buttonBg: 'bg-emerald-600 hover:bg-emerald-500 text-white',
+          titleColor: 'text-white hover:text-emerald-300'
         };
       default: // 'blue'
         return {
-          cardBg: 'bg-blue-50/70 border-blue-200',
+          cardBg: 'bg-emerald-50/70 border-emerald-200',
           badgeBg: 'bg-amber-100 text-amber-900 border-amber-300',
-          buttonBg: 'bg-blue-600 hover:bg-blue-700 text-white',
-          titleColor: 'text-slate-900 hover:text-blue-700'
+          buttonBg: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+          titleColor: 'text-slate-900 hover:text-emerald-700'
         };
     }
   };
@@ -102,7 +102,7 @@ export const AdvertisementCard: React.FC<AdvertisementCardProps> = ({ ad, compac
         </div>
 
         <div className={`${compact ? 'w-full' : 'md:col-span-8'} space-y-1.5`}>
-          <span className="text-xs font-bold text-blue-700 block">{ad.advertiserName}</span>
+          <span className="text-xs font-bold text-emerald-700 block">{ad.advertiserName}</span>
 
           <h4 className={`text-base font-extrabold leading-snug transition-colors ${theme.titleColor}`}>
             {ad.title}

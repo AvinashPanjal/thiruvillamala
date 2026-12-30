@@ -60,7 +60,7 @@ export default async function BusSearchPage({ searchParams }: BusSearchPageProps
   const interstitialAd = interstitialAds[0] || null;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#faf9f3] text-slate-900 flex flex-col font-[Town]">
       <Navbar />
 
       <main className="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full pb-24">
@@ -68,7 +68,7 @@ export default async function BusSearchPage({ searchParams }: BusSearchPageProps
         <div className="mb-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-blue-700 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Homepage</span>
@@ -86,6 +86,7 @@ export default async function BusSearchPage({ searchParams }: BusSearchPageProps
           />
         </div>
 
+        <p className="text-sm mb-6 text-stone-600">Sample timetable. Confirm departures with the operator before travelling.</p>
         {/* Search Header Banner - Prioritized Auto-Rotating In-Page Ad */}
         {allInPageAds.length > 0 && (
           <div className="mb-6">
@@ -97,13 +98,13 @@ export default async function BusSearchPage({ searchParams }: BusSearchPageProps
         <div className="bg-white rounded-2xl border border-slate-200 p-4 md:p-5 mb-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse" />
-              <h1 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
-                Buses: <span className="text-blue-700">{from}</span> → <span className="text-amber-700">{to}</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse" />
+              <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+                Buses: <span className="text-emerald-700">{from}</span> → <span className="text-amber-700">{to}</span>
               </h1>
             </div>
             <p className="text-xs text-slate-600 font-semibold mt-0.5">
-              Found <strong className="text-slate-900 font-mono">{buses.length} available bus timetables</strong> for your route
+              {buses.length} scheduled {buses.length === 1 ? 'departure' : 'departures'} for this route
             </p>
           </div>
 
@@ -118,7 +119,7 @@ export default async function BusSearchPage({ searchParams }: BusSearchPageProps
                 name="operator"
                 defaultValue={operator}
                 aria-label="Filter by operator"
-                className="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
                 <option value="all">All Operators</option>
                 <option value="ksrtc">KSRTC / Swift Only</option>
@@ -129,7 +130,7 @@ export default async function BusSearchPage({ searchParams }: BusSearchPageProps
                 name="sortBy"
                 defaultValue={sortBy}
                 aria-label="Sort buses by"
-                className="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
                 <option value="earliest">Earliest Departure</option>
                 <option value="latest">Latest Departure</option>
@@ -138,7 +139,7 @@ export default async function BusSearchPage({ searchParams }: BusSearchPageProps
 
               <button
                 type="submit"
-                className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs"
+                className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs"
               >
                 Filter
               </button>
@@ -159,7 +160,7 @@ export default async function BusSearchPage({ searchParams }: BusSearchPageProps
             <div className="pt-2">
               <Link
                 href="/bus-search?from=Thiruvilwamala&to=Thrissur"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Reset to Thiruvilwamala → Thrissur</span>

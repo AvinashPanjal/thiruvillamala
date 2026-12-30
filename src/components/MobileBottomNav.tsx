@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Bus, Compass, ShieldCheck, Sparkles } from 'lucide-react';
+import { Home, Bus, Compass, ShieldCheck } from 'lucide-react';
 
 export const MobileBottomNav: React.FC = () => {
   const pathname = usePathname();
@@ -32,8 +32,8 @@ export const MobileBottomNav: React.FC = () => {
             href={item.href}
             className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all cursor-pointer ${
               isActive
-                ? 'text-blue-600 font-extrabold scale-105'
-                : 'text-slate-500 hover:text-slate-900 font-medium'
+                ? 'text-emerald-800 font-extrabold scale-105'
+                : 'text-stone-600 hover:text-slate-900 font-medium'
             }`}
           >
             <Icon className={`w-5 h-5 ${isActive ? 'text-blue-600' : 'text-slate-500'}`} />

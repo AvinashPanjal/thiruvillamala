@@ -8,22 +8,22 @@ export const Footer: React.FC = () => {
   const [activeModal, setActiveModal] = useState<'privacy' | 'terms' | 'about' | null>(null);
 
   return (
-    <footer className="bg-slate-900 border-t border-slate-800 pt-12 pb-8 text-slate-400">
+    <footer className="bg-[#0e3933] border-t border-slate-800 pt-12 pb-8 text-slate-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-10 pb-8 border-b border-slate-800">
           <div className="md:col-span-5 space-y-3">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-extrabold">
+              <div className="w-8 h-8 rounded-lg bg-emerald-700 flex items-center justify-center text-white font-extrabold">
                 <Bus className="w-4 h-4" />
               </div>
               <span className="text-lg font-bold text-white tracking-tight">
-                Thiruvilwamala<span className="text-blue-400">.Live</span>
+                Thiruvilwamala<span className="text-amber-300">.Live</span>
               </span>
             </Link>
             <p className="text-xs text-slate-400 leading-relaxed max-w-md font-medium">
               Everything you need to know around Thiruvilwamala. Local bus timetables, connecting route maps, intermediate stops, and community digital services for residents and travelers.
             </p>
-            <p className="text-xs font-serif italic text-blue-400 font-bold">
+            <p className="text-xs font-serif italic text-amber-300 font-bold">
               തിരുവില്വാമല, തൃശ്ശൂർ ജില്ല, കേരളം
             </p>
           </div>
@@ -32,28 +32,28 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">Quick Navigation</h4>
             <ul className="space-y-1.5 text-xs font-medium">
               <li>
-                <Link href="/" className="hover:text-blue-400 transition-colors">
+                <Link href="/" className="hover:text-amber-300 transition-colors">
                   Home &amp; Time Atmosphere
                 </Link>
               </li>
               <li>
-                <Link href="/bus-search" className="hover:text-blue-400 transition-colors">
+                <Link href="/bus-search" className="hover:text-amber-300 transition-colors">
                   Bus Search &amp; Timetables
                 </Link>
               </li>
               <li>
-                <Link href="/#explore" className="hover:text-blue-400 transition-colors">
+                <Link href="/#explore" className="hover:text-amber-300 transition-colors">
                   Explore Thiruvilwamala
                 </Link>
               </li>
               <li>
-                <Link href="/#features" className="hover:text-blue-400 transition-colors">
+                <Link href="/#features" className="hover:text-amber-300 transition-colors">
                   Community Services
                 </Link>
               </li>
               <li>
-                <Link href="/admin/login" className="hover:text-blue-400 transition-colors flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-blue-400" /> Admin Management
+                <Link href="/admin/login" className="hover:text-amber-300 transition-colors flex items-center gap-1">
+                  <ShieldCheck className="w-3 h-3 text-amber-300" /> Admin Management
                 </Link>
               </li>
             </ul>
@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button
                   onClick={() => setActiveModal('about')}
-                  className="hover:text-blue-400 transition-colors text-left cursor-pointer"
+                  className="hover:text-amber-300 transition-colors text-left cursor-pointer"
                 >
                   About Thiruvilwamala Connect
                 </button>
@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button
                   onClick={() => setActiveModal('privacy')}
-                  className="hover:text-blue-400 transition-colors text-left cursor-pointer"
+                  className="hover:text-amber-300 transition-colors text-left cursor-pointer"
                 >
                   Privacy Policy &amp; Google AdSense Compliance
                 </button>
@@ -81,7 +81,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button
                   onClick={() => setActiveModal('terms')}
-                  className="hover:text-blue-400 transition-colors text-left cursor-pointer"
+                  className="hover:text-amber-300 transition-colors text-left cursor-pointer"
                 >
                   Terms of Service &amp; Disclaimer
                 </button>
@@ -125,7 +125,7 @@ export const Footer: React.FC = () => {
             <div className="text-xs space-y-3 max-h-80 overflow-y-auto">
               {activeModal === 'about' && (
                 <p>
-                  Thiruvilwamala.Live is an independent local digital information initiative created to serve residents and travelers with real-time transit schedules and community services.
+                  Thiruvilwamala.Live is an independent local digital information initiative created to serve residents and travelers with bus timetables and community services.
                 </p>
               )}
               {activeModal === 'privacy' && (

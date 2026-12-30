@@ -1,0 +1,146 @@
+@font-face{font-family:Town;src:url(/dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap}
+@font-face{font-family:Poster;src:url(/fraunces-latin-600-normal.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Poster;src:url(/fraunces-latin-600-italic.woff2);font-weight:600;font-style:italic;font-display:swap}
+:root{--forest:#103f36;--vermilion:#b33b1b;--ivory:#fbfaf4;--line:#dcded4}
+.town-home,.town-header,.planner{font-family:Town,Arial,sans-serif;color:var(--forest)}
+.town-home,.town-header{background:var(--ivory)}
+.town-width{width:88%;max-width:1440px;margin-inline:auto}
+.town-header{position:relative;z-index:30;border-bottom:1px solid #123a2b14}
+.town-header :where(.town-width,nav,a,time){display:flex;align-items:center}
+.town-header .town-width{height:clamp(74px,6vw,96px);justify-content:space-between}
+.town-brand{font-size:clamp(19px,1.65vw,28px);font-weight:850;letter-spacing:-.065em}
+.town-brand span{color:var(--vermilion)}
+.town-brand svg{width:1.95em;margin-right:.35em}
+.town-header nav{gap:2.5vw;font-size:clamp(14px,1.03vw,18px);font-weight:650}
+.town-header nav a{gap:3px;position:relative;padding:8px 0}
+.town-header nav a:is(:hover,[aria-current]){color:var(--vermilion)}
+.town-header nav a[aria-current]:after{content:"";position:absolute;height:2px;bottom:1px;inset-inline:0;background:currentColor}
+.town-header time{gap:8px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.town-header button{display:none}
+.landscape{height:clamp(365px,34.8vw,690px);position:relative;background:#ffeac5;overflow:hidden}
+.landscape:before{content:"";position:absolute;inset:0;background:url(/malabar.webp) center/cover no-repeat;transition:filter 1s}
+.landscape[data-light=morning]:before{filter:saturate(.85) brightness(1.06)}
+.landscape[data-light=afternoon]:before{filter:saturate(1.23)}
+.landscape[data-light=evening]:before{filter:sepia(.28) saturate(1.65) hue-rotate(-17deg)}
+.landscape[data-light=night]:before{filter:grayscale(.8) brightness(.4) sepia(.7) hue-rotate(155deg) saturate(2)}
+.landscape[data-light=night] .welcome,.landscape[data-light=night] .welcome :is(em,p){color:#fff6dc}
+.landscape .town-width{position:relative;height:100%;display:flex;align-items:center}
+.welcome{margin-top:-4.5%;animation:arrival .85s both}
+.welcome p:first-child{font-size:clamp(15px,1.2vw,24px);font-weight:bold;display:flex;align-items:center;gap:12px;color:#705126}
+.welcome p:first-child:before{content:"";width:36px;height:2px;background:var(--vermilion)}
+.welcome h1,.town-home main h2:not(.planner h2){font:600 clamp(74px,7.6vw,150px)/.93 Poster,Georgia,serif;letter-spacing:-.07em}
+.welcome h1{margin:.13em 0 .18em}
+.welcome em{color:var(--vermilion)}
+.welcome p:last-child{font-size:clamp(15px,1.32vw,24px);letter-spacing:-.025em;font-weight:560}
+.daylight{position:absolute;top:7%;right:0;border-radius:50px;padding:4px;display:flex;gap:1px;background:#fff8e8ed;box-shadow:0 2px 8px #18342812}
+.daylight button,.swap{border-radius:50%;display:grid;place-items:center;width:34px;height:34px;cursor:pointer;transition:.3s}
+.daylight button:is(:hover,[aria-pressed=true]),.swap:hover{background:var(--forest);color:white}
+.floating-search{margin-top:max(-4vw,-70px);position:relative}
+.planner{background:#fffefa;border-radius:20px;padding:clamp(22px,2.2vw,38px);box-shadow:0 12px 32px #162c1e0d,0 2px 5px #162c1e08;border:1px solid #e7e5dc}
+.planner h2,.planner button[type=submit],.town-title,.town-title a,.route-grid a,.town-places h3,.services summary{display:flex;align-items:center;gap:10px}
+.planner h2{font-size:clamp(21px,1.75vw,31px);font-weight:760;letter-spacing:-.05em;line-height:1.15;margin-bottom:1em}
+.planner h2 svg{color:var(--vermilion)}
+.planner form{display:grid;grid-template-columns:minmax(0,1.35fr) 26px minmax(0,1.35fr) minmax(0,1fr) minmax(165px,.87fr);align-items:end;gap:16px}
+.planner form>div{min-width:0}
+.planner label{display:block;font-size:13px;font-weight:650;color:#53655e;margin:0 0 7px 2px;letter-spacing:0;text-transform:none}
+.planner label svg{display:none}
+.planner :where(#search-from,#search-to,select,button[type=submit]){background:white;height:58px;color:var(--forest);border-radius:11px;border:1px solid #cfd7d1;width:100%;font-size:16px;box-shadow:none;cursor:pointer;transition:.2s}
+.planner :is(#search-from,#search-to,select):hover{border-color:#316e5e}
+.planner [id^=search-]>div>div{background:none;border:none;width:auto}
+.planner [id^=search-]>div>div svg,.period svg:first-child{color:#387965;width:19px;height:19px}
+.planner [id^=search-]>div>span{font-size:16px;font-weight:650;color:var(--forest)}
+.planner .swap{place-self:end center;margin-bottom:10px;width:38px;height:38px;border:1px solid #d8ded5}
+.swap[data-swapping=true]{rotate:180deg}
+.period div{position:relative}
+.period select{appearance:none;padding-inline:42px 27px;font-weight:650}
+.period svg{position:absolute;top:50%;translate:0 -50%;pointer-events:none;left:14px}
+.period svg:last-child{left:auto;right:12px}
+.planner button[type=submit]{background:var(--forest);color:white;justify-content:center;font-weight:700;border:none}
+.planner button[type=submit]:hover{background:#1e6150;translate:0 -2px}
+.planner input{font-size:16px}
+.destinations,.services{padding-block:clamp(45px,4.5vw,78px)}
+.town-home main h2:not(.planner h2){font-size:clamp(33px,3.3vw,64px);letter-spacing:-.055em;line-height:1.08}
+.town-title,.route-grid a,.town-places h3{justify-content:space-between}
+.town-title a{color:var(--vermilion);font-size:15px;font-weight:700}
+.destinations>p,.services>p,.services details p{color:#53655e;margin-top:10px}
+.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:28px}
+.route-grid a{padding:22px 7%;border-bottom:1px solid var(--line);transition:background .25s}
+.route-grid a:nth-child(3n+2){border-inline:1px solid var(--line)}
+.route-grid a:hover{background:#efece0}
+.route-grid b{font-size:clamp(18px,1.7vw,31px);letter-spacing:-.045em}
+.route-grid small,.services summary span small{display:block;font-size:13px;color:#606d68;font-weight:500;margin-top:4px}
+.route-grid svg{color:var(--vermilion);transition:translate .2s}
+.route-grid a:hover svg{translate:3px -3px}
+.destinations .schedule-note{font-size:13px;margin-top:18px}
+.sponsor{margin-bottom:5vw}
+.town-places{background:#103f36;color:#fff7df;padding:6vw 0}
+.town-places .town-width{display:grid;grid-template-columns:40% 52%;justify-content:space-between}
+.town-places small{color:#ffcc80}
+.town-places div>div:first-child small{letter-spacing:.16em;font-size:12px}
+.town-home main .town-places h2:not(.planner h2){font-size:clamp(45px,5.1vw,88px);margin:20px 0}
+.town-places a{display:block;border-block-start:1px solid #ffffff40;padding:18px 0}
+.town-places a:hover h3{color:#ffcc80}
+.town-places h3{font-size:clamp(20px,1.8vw,32px);font-weight:650;letter-spacing:-.035em;margin-block:6px}
+.town-places p{color:#d2e1d8;line-height:1.6;max-width:64ch}
+.services>div{display:grid;grid-template-columns:1fr 1fr;gap:0 6vw;margin-top:32px}
+.services details{border-top:1px solid var(--line);padding:20px 0}
+.services summary{cursor:pointer;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.services summary::-webkit-details-marker{display:none}
+.services summary>small{margin-left:auto;color:#805133;font-size:13px;letter-spacing:0}
+.services details[open] svg{rotate:45deg}
+.services h3{margin-top:18px;font-weight:700}
+.services ul{list-style:disc;padding-left:20px;font-size:14px;margin-top:14px}
+@keyframes arrival{from{opacity:0;translate:0 12px}}
+@media(max-width:1050px){
+ .town-width{width:92%}
+ .town-header time{display:none}
+ .welcome h1{font-size:clamp(58px,7.4vw,76px)}
+ .planner form{gap:12px;grid-template-columns:1fr 28px 1fr}
+ .planner .period{grid-column:1/3}
+ .welcome p:last-child{max-width:24ch}
+ .landscape:before{background-position:45% center}
+}
+@media(max-width:760px){
+ .town-width{width:90%}
+ .town-header .town-width{height:64px}
+ .town-header button{display:block;cursor:pointer}
+ .town-header nav{display:none;position:absolute;inset:100% 0 auto;background:var(--ivory);padding:12px 5% 24px;box-shadow:0 12px 18px #10181116}
+ .town-header nav[data-open=true]{display:grid;gap:4px;justify-items:start}
+ .landscape{height:clamp(348px,82vw,455px)}
+ .landscape:before{background-position:78% bottom;background-size:auto 66%;background-color:#ffeac5;mask-image:linear-gradient(transparent 32%,black 48%)}
+ .landscape[data-light=night]{background:#233d45}
+ .landscape .town-width{align-items:start}
+ .welcome{margin:26px 0 0;width:100%}
+ .welcome h1{font-size:clamp(33px,8.85vw,64px);margin:.3em 0 .25em}
+ .welcome h1 br{display:none}
+@media(max-width:360px){.welcome p:first-child:before{display:none}}
+ .welcome p:first-child,.welcome p:last-child{font-size:14px}
+ .welcome p:last-child{max-width:30ch}
+ .daylight{top:14px;padding:2px}
+ .daylight button{width:30px;height:30px}
+ .floating-search{margin-top:-20px}
+ .planner{padding:18px;border-radius:16px}
+ .planner h2{font-size:20px;margin-bottom:15px}
+ .planner form{grid-template-columns:100%;gap:10px;position:relative}
+ .planner .period{grid-column:auto}
+ .planner :is(#search-from,#search-to,select,button[type=submit]){height:50px}
+ .planner label{margin-bottom:4px;font-size:12px}
+ .planner .swap{position:absolute;top:64px;right:26px;margin:0;z-index:1;rotate:90deg;background:var(--ivory);color:var(--forest);width:35px;height:35px}
+ .planner .swap[data-swapping=true]{rotate:270deg}
+ .planner button[type=submit]{margin-top:5px}
+ .planner .absolute.z-50{min-width:100%}
+ .planner .max-h-60{max-height:180px}
+ .town-title a{font-size:12px;gap:3px}
+ .town-home main h2:not(.planner h2){font-size:clamp(24px,6.5vw,38px)}
+ .route-grid{grid-template-columns:1fr 1fr;margin-top:18px}
+ .route-grid a:nth-child(3n+2){border-inline:none}
+ .route-grid a:nth-child(odd){border-right:1px solid var(--line)}
+ .route-grid svg{width:16px}
+ .route-grid small{font-size:12px}
+ .town-places{padding:48px 0}
+ .town-places .town-width,.services>div{grid-template-columns:100%;gap:0}
+ .town-places .town-width>div+div{margin-top:24px}
+ .town-places p,.services p{font-size:15px}
+ .town-home footer{padding-bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){.welcome{animation:none}.landscape:before,.planner *{transition:none}}
